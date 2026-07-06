@@ -1,0 +1,232 @@
+html, 
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Source Code Pro", monospace;
+    letter-spacing: 0%;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1em;
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 1em 0;
+}
+
+nav a {
+    color: #0F0F0F;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0 0.5em;
+}
+
+header nav a:hover {
+    color: #7c7c7c;
+}
+
+header img {
+    width: 1.8em;
+    height: 1.8em;
+}
+
+.logo h1{
+    color: rgba(14, 14, 14, 1);
+    letter-spacing: -3%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 0.5em;
+    font-family: "Roboto", monospace;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1em;
+}
+
+.hero-post {
+    min-height: 26rem;
+    padding: 2rem 5% 2rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%),
+                url('../images/article-image-hero.png') center/cover no-repeat;
+    color: rgba(255, 255, 255, 1);
+}
+
+.hero-post time {
+    font-size: 0.85rem;
+}
+
+.hero-post h1 {
+    font-size: 2.6rem;
+    margin: 0;
+}
+
+.hero-post p {
+    max-width: 45rem;
+    line-height: 1.5;
+}
+
+.blogs-container{
+    width: 80%;
+    margin: 0 auto;
+    padding-top: 2rem;
+    display: grid;
+    gap: 2rem;
+}
+
+.blog img{
+    width: 23rem;
+    height: 14.5rem;
+    object-fit: cover;
+    border-radius: 5px 5px 0 0;
+}
+
+.article-content {
+    text-align: left;
+    width: 23rem;
+}
+
+@media (max-width: 869px) {
+    .blogs-container {
+        grid-template-columns: 1fr;
+    }
+
+    .blogs-container .blog {
+        display: block;
+    }
+
+    .blogs-container .blog:nth-child(n + 4) {
+        display: none;
+    }
+
+    .blogs-container.show-all-mobile .blog {
+        display: block;
+    }
+
+    .view-more {
+        display: block;
+    }
+    
+}
+
+@media (min-width: 870px) {
+    .hero-post {
+        min-height: 30rem;
+    }
+    .blogs-container {
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0 2em
+    }
+    .blogs-container .blog:nth-child(n + 7) {
+        display: none;
+    }
+    .blogs-container.show-all-desktop .blog {
+        display: block;
+    }
+
+    .post-image {
+        min-height: 30rem;
+        object-fit: cover;
+        object-position: 50% 70%;
+    }
+    .about-main{
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        grid-template-rows: 1fr 1fr;
+    }
+    .about-image {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+
+    }
+    .about-main h1 {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+    }
+    .about-main p {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+    }
+}
+.view-more {
+    width: 100%;
+    height: 3rem;
+    text-align: center;
+    margin: 2rem auto;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 1);
+    color: #0F0F0F;
+    text-decoration: underline;    
+}
+
+
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    background-color: rgba(32, 32, 32, 1);
+    color: rgba(255, 255, 255, 1);
+    font-size: 0.85rem;
+}
+
+
+.recent{
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.recent +.blogs-container .blog:nth-child(n + 4) {
+    display: none;
+}
+
+.article-main {
+    text-align: left;
+    margin: 1.25rem;
+}
+
+article p {
+    text-align: left;
+    margin: 1.25rem;
+}
+
+.post-image {
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+    object-position: 50% 70%;
+    border-radius: 3px;
+}
+
+.about-main {
+    margin-left: 1.3em;
+    padding-bottom: 1.25em;
+    width: 90%;
+}
+
+.about-main h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+.about-image {
+    width: 12em;
+    height: 12em;
+}
